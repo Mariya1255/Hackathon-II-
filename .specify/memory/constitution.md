@@ -1,55 +1,137 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: null → 1.0.0 (initial ratification)
+- Modified principles: None (initial)
+- Added sections: Core Principles (5), Technology Constraints, Development Workflow, Governance
+- Removed sections: None
+- Templates requiring updates:
+  - ✅ plan-template.md - Constitution Check section already supports dynamic content
+  - ✅ spec-template.md - Already aligned with spec-driven development
+  - ✅ tasks-template.md - Already supports OOP-based design patterns
+  - ✅ No command files found requiring updates
+- Follow-up TODOs: None
+-->
+
+# In-Memory Python Console Todo App Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec-Driven Development
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+All development MUST be driven by feature specifications and implementation plans. The
+specification is the authoritative source of requirements and MUST be created before
+any code is written. Specifications MUST include prioritized user stories (P1, P2, P3),
+independent test criteria, and measurable success outcomes.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+**Rationale**: Spec-driven development ensures alignment between requirements and implementation,
+enables independent testing of user stories, and supports incremental delivery of value.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Code Quality Standards
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+All Python code MUST be clean, readable, and follow Python best practices. Code MUST be
+implemented via Claude Code with minimal human intervention. All code MUST use modular,
+object-oriented design with clear class boundaries, single-responsibility methods, and
+explicit type hints where applicable.
 
-### [PRINCIPLE_6_NAME]
+**Rationale**: Clean code ensures maintainability, readability, and extensibility. OOP design
+enables clear separation of concerns and makes the codebase easier to understand and modify.
 
+### III. Separation of Concerns
 
-[PRINCIPLE__DESCRIPTION]
+Each component MUST have a single, well-defined responsibility. Models, services, and CLI
+interfaces MUST be separated into distinct modules. Logic MUST NOT be mixed with presentation.
+Error handling MUST be explicit and centralized where appropriate.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**Rationale**: Clear separation of concerns makes the codebase more maintainable, testable,
+and easier to reason about. It also enables independent evolution of different system layers.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. In-Memory Determinism
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+All storage and state MUST be in-memory only. No files, databases, or persistent storage
+mechanisms are permitted. All operations MUST be deterministic and reproducible. State
+MUST be encapsulated and managed through well-defined interfaces.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**Rationale**: In-memory storage ensures simplicity, eliminates persistence-related complexity,
+and guarantees deterministic, reproducible behavior for testing and demonstration purposes.
+
+### V. Reproducible Execution
+
+The application MUST provide a CLI interface with deterministic behavior. All user inputs
+MUST be validated explicitly. Errors MUST be handled gracefully with clear, actionable
+messages. The CLI MUST provide consistent output formats for scripting and automation.
+
+**Rationale**: Reproducible CLI execution ensures reliable testing, enables automation, and
+provides clear user feedback for debugging and validation.
+
+## Technology Constraints
+
+### Language and Platform
+- Language: Python 3.x (version specified in plan.md)
+- Platform: Console/CLI only
+- No GUI components or web frameworks permitted
+- No persistent storage mechanisms (files, databases, caches)
+
+### Dependencies
+- Dependencies MUST be explicitly justified in the implementation plan
+- Use standard library wherever possible
+- External dependencies MUST be minimal and well-documented
+- No manual coding by the user - all implementation via Claude Code
+
+### Execution Environment
+- Application runs as a standalone CLI program
+- No server or daemon mode required
+- Single-process execution model
+- No external service dependencies
+
+## Development Workflow
+
+### Specification First
+Every feature MUST start with a specification created via `/sp.spec`. Specifications MUST
+include user stories, acceptance criteria, and measurable success outcomes.
+
+### Planning Before Implementation
+After specification, a plan MUST be created via `/sp.plan` that addresses architectural
+decisions, interfaces, and non-functional requirements. The plan MUST pass constitution
+checks before proceeding.
+
+### Task Generation and Execution
+Tasks MUST be generated from the plan via `/sp.tasks` and organized by user story priority.
+Tasks MUST be executable via `/sp.implement` with clear acceptance criteria.
+
+### Code Quality Gates
+- All code MUST follow the separation of concerns principle
+- All user inputs MUST be validated explicitly
+- All errors MUST be handled with clear messages
+- All code MUST be tested against acceptance scenarios
+
+### Incremental Delivery
+User stories MUST be independently testable and deliverable. Priority order (P1 → P2 → P3)
+MUST be respected. Each story MUST be validated before proceeding to the next.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+### Constitution Authority
+This constitution supersedes all other development practices. All implementation plans,
+tasks, and code changes MUST comply with these principles. Violations MUST be justified
+in the plan.md complexity tracking section and approved before implementation.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+### Amendment Process
+1. Proposed amendments MUST be documented with rationale
+2. Amendments affecting core principles require version MAJOR increment
+3. Amendments adding guidance require version MINOR increment
+4. Clarifications and wording changes require version PATCH increment
+5. All amendments MUST propagate to dependent templates (plan-template.md, spec-template.md,
+   tasks-template.md)
+
+### Versioning
+Constitution follows semantic versioning (MAJOR.MINOR.PATCH):
+- MAJOR: Backward-incompatible principle removals or redefinitions
+- MINOR: New principles or materially expanded guidance
+- PATCH: Clarifications, wording fixes, non-semantic refinements
+
+### Compliance Review
+All PRs and implementation work MUST verify compliance with the constitution. The plan
+template includes a Constitution Check section that MUST be completed before Phase 0 research.
+Non-compliant changes MUST NOT proceed without explicit justification and approval.
+
+**Version**: 1.0.0 | **Ratified**: 2026-01-02 | **Last Amended**: 2026-01-02
